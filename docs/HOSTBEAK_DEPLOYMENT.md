@@ -83,7 +83,7 @@ php artisan db:seed --force          # roles and permissions, pages, activities,
 php artisan ravhold:create-admin     # interactive: name, e-mail, password (prompted, never stored in .env)
 ```
 Leave the `ADMIN_*` variables in `.env` empty (they are only read when configuration is not cached).
-Sign in at `/admin` and enable two-factor authentication under *Account security* straight away.
+Sign in at `https://<domain>/<ADMIN_PATH>` (the private admin path from `.env`; `/admin` does not exist in production) and enable two-factor authentication under *Account security* straight away.
 
 ## 5. Post-deployment checks
 
@@ -91,7 +91,8 @@ Sign in at `/admin` and enable two-factor authentication under *Account security
 - [ ] Response headers include `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`
       (`curl -sI https://<domain>/`).
 - [ ] `https://<domain>/.env` and `https://<domain>/../.env` return 403/404.
-- [ ] `/robots.txt` shows `Disallow: /admin` and the sitemap line; `/sitemap.xml` is valid.
+- [ ] `/robots.txt` shows the sitemap line and does not mention the admin path; `/sitemap.xml` is valid.
+- [ ] `https://<domain>/admin` returns 404; the admin opens only at the private `ADMIN_PATH`.
 - [ ] Contact form: submit a test enquiry, confirm the notification e-mail arrives (sent by the cron queue within a minute) and the enquiry appears in the admin.
 - [ ] Careers form: submit a test application with a PDF; confirm the CV downloads in the admin and
       `https://<domain>/storage/...` does **not** expose it. Delete the test records afterwards.

@@ -23,7 +23,7 @@ export function initPageTransitions() {
         if (a.target && a.target !== '_self') return;
         if (a.hasAttribute('download') || a.dataset.noTransition !== undefined) return;
         const url = new URL(a.href, location.href);
-        if (url.origin !== location.origin || url.pathname.startsWith('/admin')) return;
+        if (url.origin !== location.origin) return;
         if (url.pathname === location.pathname && url.hash) return;
 
         e.preventDefault();

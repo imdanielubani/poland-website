@@ -65,7 +65,8 @@ frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 | Passwords | Minimum 14 characters with mixed case, numbers and symbols; breached-password check in production; reset links do not reveal whether an account exists; all sessions revoked on reset |
 | Authorisation | Role-based permissions checked on every admin route (`can:` middleware); last active super administrator cannot be removed |
 | Audit | Sign-ins, failed sign-ins, content changes, enquiry/application views, exports and downloads are recorded in the audit log |
-| Admin indexing | `X-Robots-Tag: noindex` and `Cache-Control: no-store` on admin responses; `/admin` disallowed in robots.txt |
+| Admin location | Private URL path from `ADMIN_PATH` (not in code, robots.txt, sitemap or public pages; `/admin` returns 404 when set). This only reduces automated attacks; the controls above remain the real protection |
+| Admin indexing | `X-Robots-Tag: noindex` and `Cache-Control: no-store` on admin responses |
 | Secrets | Only in `.env` (never committed); `.env.example` contains no values |
 
 ## Reporting a vulnerability

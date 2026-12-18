@@ -37,14 +37,14 @@ final class SeoTest extends TestCase
         $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /', false);
     }
 
-    public function test_robots_in_production_disallows_admin_and_points_to_sitemap(): void
+    public function test_robots_in_production_points_to_sitemap_and_never_reveals_the_admin_path(): void
     {
         $this->app->detectEnvironment(fn () => 'production');
 
         $this->get('/robots.txt')
             ->assertOk()
-            ->assertSee('Disallow: /admin', false)
             ->assertSee('Sitemap: '.route('sitemap'), false)
+            ->assertDontSee(config('admin.path'), false)
             ->assertDontSee("Disallow: /\n", false);
     }
 

@@ -1,6 +1,13 @@
 <?php
 
 return [
+    /*
+    | URL path of the administration area (one segment, e.g. "rh-console-7f3k9q2m").
+    | Set ADMIN_PATH in .env to a private value so the sign-in page cannot be guessed;
+    | any other characters are stripped and an empty value falls back to "admin".
+    */
+    'path' => trim((string) preg_replace('/[^a-z0-9-]/', '', strtolower((string) env('ADMIN_PATH', 'admin'))), '-') ?: 'admin',
+
     // Administrators are signed out after this many minutes without activity.
     'idle_timeout_minutes' => (int) env('ADMIN_IDLE_TIMEOUT', 30),
 

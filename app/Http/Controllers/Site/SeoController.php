@@ -15,8 +15,9 @@ use Illuminate\Support\Facades\Cache;
 use XMLWriter;
 
 /**
- * XML sitemap and robots.txt. Only published, indexable public URLs are listed;
- * the administration area is excluded and disallowed.
+ * XML sitemap and robots.txt. Only published, indexable public URLs are listed.
+ * The administration area is never mentioned (its path is private); its responses
+ * carry X-Robots-Tag: noindex instead.
  */
 final class SeoController extends Controller
 {
@@ -32,7 +33,7 @@ final class SeoController extends Controller
     public function robots(): Response
     {
         $lines = app()->isProduction()
-            ? ['User-agent: *', 'Disallow: /admin', 'Disallow: /*?q=', '', 'Sitemap: '.route('sitemap')]
+            ? ['User-agent: *', 'Disallow: /*?q=', '', 'Sitemap: '.route('sitemap')] // the admin path is private: never listed here
             : ['User-agent: *', 'Disallow: /']; // never index staging or local copies
 
         return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);

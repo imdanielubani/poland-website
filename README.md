@@ -13,7 +13,7 @@ native scrolling.
 | Area | What is included |
 |---|---|
 | Public website | Home, About, Investments & Business Development, Business Activities overview and nine area pages, Projects (verified entries only), Insights (categories, featured article, search, reading time, related articles, sharing; industry commentary kept separate from company announcements), Careers (vacancies and speculative applications), Contact form, legal pages and cookie preferences |
-| Administration (`/admin`) | Dashboard; pages, activities, articles, categories, projects, media, enquiries (notes, status, CSV export), vacancies, applications (private CV downloads); users with roles and permissions; audit log; two-factor authentication |
+| Administration (private path set by `ADMIN_PATH`; `/admin` locally) | Dashboard; pages, activities, articles, categories, projects, media, enquiries (notes, status, CSV export), vacancies, applications (private CV downloads); users with roles and permissions; audit log; two-factor authentication |
 | Corporate identity | RH monogram and logo family (SVG, PNG, PDF, favicons); brand guidelines; A4 letterhead (DOCX with real header and footer, HTML, PDF, SVG, PNG); **proposed** stamp designs (circular, rectangular, minimal seal; production and digital versions); stationery guide (DOCX, PDF) |
 | Operations | Security headers and CSP, rate limiting, data-retention scheduler, sitemap and structured data, release and deployment scripts, backup and rollback procedures |
 
@@ -50,7 +50,7 @@ docker compose run --rm --no-deps app php artisan key:generate
 docker compose run --rm --no-deps app php artisan migrate --seed
 docker compose run --rm --no-deps app php artisan ravhold:create-admin
 npm install && npm run build
-docker compose up app            # http://localhost:8000, administration at /admin
+docker compose up app            # http://localhost:8000, administration at /admin (ADMIN_PATH)
 ```
 
 Tests: `docker compose run --rm --no-deps app php artisan test`.

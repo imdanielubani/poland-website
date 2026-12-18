@@ -32,7 +32,7 @@ final class ApplicationReceived extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(markdown: 'mail.application-received', with: [
-            'url' => url('/admin/applications/'.$this->application->getKey()),
+            'url' => route('admin.applications.show', $this->application),
             'position' => $this->application->vacancy?->title ?? 'Speculative application',
         ]);
     }

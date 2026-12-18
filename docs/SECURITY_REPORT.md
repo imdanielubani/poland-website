@@ -38,7 +38,7 @@ PHPUnit, SQLite in-memory database, run inside the development container:
 | Response headers on `/` | CSP with nonce, `X-Frame-Options: DENY`, `nosniff`, Referrer-Policy, Permissions-Policy, COOP/CORP present |
 | Session cookie | `HttpOnly`, `SameSite=Lax` (`Secure` applies in production over HTTPS) |
 | `GET /.env` | 404 |
-| `GET /admin` unauthenticated | 302 to the sign-in page |
+| `GET /admin` unauthenticated (default path) | 302 to the sign-in page; with a private `ADMIN_PATH` set, `/admin/login` returns 404 and the private path returns 200 |
 | Browser console on 8 public pages and 3 admin pages under the enforced CSP | No policy violations; Alpine initialised on every page; mobile menu opens |
 
 Security-relevant test classes:
@@ -77,7 +77,7 @@ Security-relevant test classes:
 | F-01 | Medium (accepted) | CSP allows `'unsafe-eval'` because Alpine.js evaluates directive expressions at runtime. | Accepted. All expressions are authored templates; scripts without the nonce and all third-party origins remain blocked. Revisit if the front end moves to the Alpine CSP build. |
 | F-02 | Low (accepted) | CSP allows inline style attributes (`style-src 'unsafe-inline'`). | Accepted. Required by the animation library and CSS custom properties; style injection cannot execute script under this policy. |
 | F-03 | Low (fixed) | Session payload encryption depended on the `.env` file. | Default changed to encrypted; secure cookie defaults to on in production. |
-| F-04 | Low (fixed) | `robots.txt` was static and allowed indexing of every host, including staging copies. | Replaced by a route that disallows everything outside production and `/admin` in production. |
+| F-04 | Low (fixed) | `robots.txt` was static and allowed indexing of every host, including staging copies. | Replaced by a route that disallows everything outside production. The admin path is private (`ADMIN_PATH`) and deliberately not listed. |
 | F-05 | Info (fixed) | Development dependency `laravel/pao` was unused. | Removed. |
 | F-06 | Info | Polish law (art. 206 KSH) may require the company seat and registry court on business letters and the website; the brief forbids location data. | Legal decision for the client; see stationery guide. |
 

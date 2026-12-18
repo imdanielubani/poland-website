@@ -37,7 +37,7 @@ final class EnquiryReceived extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(markdown: 'mail.enquiry-received', with: [
-            'url' => url('/admin/enquiries/'.$this->enquiry->getKey()),
+            'url' => route('admin.enquiries.show', $this->enquiry),
         ]);
     }
 }
