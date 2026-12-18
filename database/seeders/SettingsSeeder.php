@@ -15,6 +15,7 @@ class SettingsSeeder extends Seeder
             'site.tagline' => 'Structure for business that is built to last.',
             'enquiries.retention_months' => 24,
             'applications.retention_months' => 6,
+            'audit.retention_months' => 24,
             'privacy.version' => '2026-12-18',
             'careers.accept_speculative' => true,
         ];
