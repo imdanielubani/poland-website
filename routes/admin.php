@@ -13,6 +13,8 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EnquiryController;
+use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +44,17 @@ Route::middleware(['auth', 'admin.active'])->group(function (): void {
         Route::post('articles/preview', [ArticleController::class, 'preview'])->name('articles.preview');
         Route::resource('articles', ArticleController::class)->except('show');
         Route::resource('categories', CategoryController::class)->except(['show', 'create'])->parameters(['categories' => 'category']);
+    });
+
+    Route::resource('media', MediaController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('can:media.manage');
+
+    Route::prefix('enquiries')->name('enquiries.')->controller(EnquiryController::class)->group(function (): void {
+        Route::get('/', 'index')->middleware('can:enquiries.view')->name('index');
+        Route::get('export', 'export')->middleware(['can:enquiries.export', 'throttle:admin-sensitive'])->name('export');
+        Route::get('{enquiry}', 'show')->middleware('can:enquiries.view')->name('show');
+        Route::put('{enquiry}', 'update')->middleware('can:enquiries.manage')->name('update');
+        Route::post('{enquiry}/notes', 'addNote')->middleware('can:enquiries.manage')->name('notes.store');
+        Route::delete('{enquiry}', 'destroy')->middleware('can:enquiries.manage')->name('destroy');
     });
 
     Route::middleware('can:users.manage')->group(function (): void {
