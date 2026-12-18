@@ -3,5 +3,8 @@
 @import '@fontsource-variable/host-grotesk';
 @import '@fontsource-variable/geist-mono';
 
+@import './tokens.css';
+@import './base.css';
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

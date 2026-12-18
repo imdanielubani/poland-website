@@ -1,0 +1,57 @@
+/* Base element styles built on the design tokens. */
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        background: var(--color-stone);
+        color: var(--color-ink);
+        scroll-padding-top: calc(var(--header-h) + 1rem);
+    }
+
+    body {
+        font-family: var(--font-sans);
+        font-weight: 450;
+        line-height: 1.55;
+        min-height: 100dvh;
+        overflow-x: clip;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+        font-weight: 500;
+        letter-spacing: var(--tracking-heading);
+        text-wrap: balance;
+    }
+
+    p { text-wrap: pretty; }
+
+    ::selection {
+        background: var(--color-lime);
+        color: var(--color-ink);
+    }
+
+    :focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+        border-radius: 4px;
+    }
+
+    img, video { max-width: 100%; height: auto; }
+
+    [x-cloak] { display: none !important; }
+}
+
+/* Lenis smooth-scroll integration */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
