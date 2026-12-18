@@ -8,6 +8,7 @@ import { SplitText } from 'gsap/SplitText';
 import { initSmoothScroll, bindAnchorLinks } from './smooth-scroll';
 import { initReveals } from './reveals';
 import { initHero } from './hero';
+import { initMedia } from './media';
 import { isTouch } from './env';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -18,6 +19,7 @@ export async function initMotion() {
     bindAnchorLinks();
     initHero();
     initReveals();
+    initMedia();
     window.__motionReady = true;
     document.documentElement.classList.add('motion-ready');
     ScrollTrigger.refresh();
