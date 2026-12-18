@@ -189,3 +189,23 @@
     .field[aria-invalid='true'] { border-color: var(--color-error); }
     .field-error { color: var(--color-error); font-size: 0.875rem; margin-top: 0.4rem; }
 }
+
+@layer components {
+    .site-footer__wordmark {
+        overflow: hidden;
+        line-height: 0.8;
+        padding-top: 2rem;
+        user-select: none;
+    }
+    .site-footer__wordmark span {
+        display: block;
+        font-family: var(--font-grotesk);
+        font-weight: 600;
+        font-size: 19.6vw;
+        letter-spacing: -0.04em;
+        color: var(--color-lime-soft);
+        text-align: center;
+        transform: translateY(4%);
+        white-space: nowrap;
+    }
+}

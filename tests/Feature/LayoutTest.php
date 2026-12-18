@@ -28,4 +28,16 @@ final class LayoutTest extends TestCase
             ->assertSee(route('activities.show', 'public-relations-and-communications'))
             ->assertSee('aria-controls="mobile-menu"', false);
     }
+
+    public function test_footer_shows_registry_identifiers_without_contact_or_location_data(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('0000327549', $html);
+        $this->assertStringContainsString('7010177519', $html);
+        $this->assertStringContainsString('141801015', $html);
+        $this->assertStringNotContainsString('tel:', $html);
+        $this->assertStringNotContainsString('mailto:', $html);
+        $this->assertStringNotContainsString('maps.google', $html);
+    }
 }
