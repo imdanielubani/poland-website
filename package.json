@@ -6,7 +6,8 @@
         "build": "vite build",
         "dev": "vite",
         "brand:logos": "node tools/branding/logos.mjs && node tools/branding/export.mjs",
-        "brand:guidelines": "node tools/branding/guidelines.mjs"
+        "brand:guidelines": "node tools/branding/guidelines.mjs",
+        "images": "node tools/images/build.mjs"
     },
     "devDependencies": {
         "@alpinejs/collapse": "^3.17.6",

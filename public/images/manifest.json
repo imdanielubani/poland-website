@@ -1,0 +1,317 @@
+{
+  "about-boardroom": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JZQCdACKeSjNIdQhJHAAA+6P++Lz5KqvvHTz9523nKsJH4WpV2c/qLc1Cur14mLp2DLrBrQzR0eU5vb4AAA==",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "business-development": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoYABAAPu1orU2ppqSiMAgBMB2JZwAAUpyS8uu6487EvtbgAPzYquIQQwBUG6qb42cZUXiIxwZW+wnPhyHkhlDf3YTsWAX0CbJn/6jAAAA=",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "careers-workplace": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoYABAAPu1yrU+pp6QiMAgBMB2JZwCdAB6XOFHj4Osi2hgA/paj9oTTDky7F8YQMad7ea/qNPQCAC4Z8CqmbAAA",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "consulting-meeting": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZwC7AB4927JSG8eAAP7jTT3X4BHqpExO658o0JngVDRWimUhDhkuBTowkAAA",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "contact-texture": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwBACdASoYABAAPu1orU2ppqSiMAgBMB2JbACdL5D5KAYQY/LzUYQtRftywAD+nWBqWg96FJ1OXjrLm+56I7p/BIeXgokZgZCqBzgLwBH7cU++gAA=",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "corporate-strategy": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JZwAAYZSyc6uA7RMAAOCNsqzqfc0fbzyjnDatUvj8pMTmsBQAAA==",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "energy-infrastructure": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdMoMYAEmOu8k42WqeAAD+uPXiInB1SbJaldUTGHTcRZnPEfqRGWw6kdiOKYjLLENzAAA=",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "finance-environment": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQBACdASoYABAAPu1oqk6ppiQiMAgBMB2JZwC7ABxKwkASoBXXdyzK5VAgAP7anEhibXI71ZJsu4A+LuK2iBUhTY+wRtmG9Xo/eLtVH2gtC+MPHOzBlI1VIrwAAA==",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "fuel-commodities": {
+    "width": 2400,
+    "height": 1780,
+    "ratio": 1.3483,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoYABIAPu1qqk8ppiOiMBgIATAdiWUAACmv4DsGZuAqM7DPf0QAAP3RRuz7wy3zblxLTbEjudEL2TZ6ftxW8XE56z+Dai7Lda/ZbmdVlICCS470321htRMAAAA=",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "hero-architecture": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZwC7AAypMX1GGdHrAAD+gq6/F6y3Ob7sPRR672i72y8Urry+ra8Uja76JCmXAc+aQy5vR3/AXexhMhInUAAA",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "industrial-operations": {
+    "width": 2400,
+    "height": 1399,
+    "ratio": 1.7155,
+    "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JaWM+ADcAjdMKTUFIAP7nt1RHhDvSkw1a21RUa+ynDhjZjkIKhGENxwAAAA==",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "investments": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAgCdASoYABAALrV2u12jqampiYC0SgC7AEOtYoJAeAD+7X0/1ypv8tTuDHCoXQkXrDzg4nbni+PsMwwHb8XFNFjAAA==",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "legal-texture": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAgCdASoYABAAPu1iqU2ppaQvMAgB4B2JZwDImC0kAAD+728BZBokd5URiBQA",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "management-office": {
+    "width": 2400,
+    "height": 1602,
+    "ratio": 1.4981,
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoYABAAPu1oqk6ppiQiMAgBMB2JZwDG9BX8X6bKyiJrd4AA/KpmS13R9w/1J4nOx5Nbvio/Hx0uaDR0f+z6TXj9VrYmKQAA",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "news-default": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoYABAAPu1kqU2ppaOiMAgBMB2JaQAAetDNFQAA/u8gcTi78x8SaHJSKhVX75LQAAA=",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "professional-services": {
+    "width": 2400,
+    "height": 1615,
+    "ratio": 1.4861,
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoYABAAPu1krU2ppaSiMAgBMB2JaQAAND5e1+RnTlIAAP7AL/T3e1tV9zri+7iyF+UDuon9DsAkHlr6CFVDEIm0OrPQO5toLdYAAA==",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "public-relations": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAwCdASoYABAAPu1kqk4ppaQiMAgBMB2JZgC1GoAEu0ABntgAAP7woZkbnRAhDAjROycm6reF8yOtBAuVk4J4AAA=",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "real-estate-architecture": {
+    "width": 2400,
+    "height": 1600,
+    "ratio": 1.5,
+    "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZwDMHCHKNUwoAAD+4P17WdeMH7shRSp8m2gJc+AAAA==",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "real-estate-commercial": {
+    "width": 2400,
+    "height": 1863,
+    "ratio": 1.2882,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoYABMAPulgo02pJaMiMAwBIB0JZQDE2CHSjNFoFFCaDdOXUIAA/pBCapnwizlpHJddQFNbx5G+B6tmKTpDMZ1njUAT5IEBCWgXzg09wlbKg6RCIbwAAA==",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "recruitment": {
+    "width": 2400,
+    "height": 1602,
+    "ratio": 1.4981,
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwBACdASoYABAAPu1kqk2ppaQiMAgBMB2JQBOkDgBKvYYxOUzVEGx8s7xeAAD+ofe5yhogPlS9jQSw4NPsiUq8RqKBktuXX6Un564mZTXfqlAeY60PjvKbtN/qrx0uqBOijiw29AAAAA==",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  },
+  "wholesale-logistics": {
+    "width": 2400,
+    "height": 1597,
+    "ratio": 1.5028,
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZQAAQzA7bJup9aiGwAD+3QhLOuliUF3mhil6ezUmgnSRNz68Pnbnr6iePVXuD7BWvBAd4mVzzxQCsAA=",
+    "modern": [
+      640,
+      1280,
+      1920
+    ],
+    "fallback": [
+      1280,
+      1920
+    ]
+  }
+}
