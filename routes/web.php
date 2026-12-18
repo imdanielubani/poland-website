@@ -2,7 +2,34 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Site\ActivityController;
+use App\Http\Controllers\Site\CareersController;
+use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\HomeController;
+use App\Http\Controllers\Site\InsightController;
+use App\Http\Controllers\Site\LegalController;
+use App\Http\Controllers\Site\PageController;
+use App\Http\Controllers\Site\ProjectController;
 use Illuminate\Support\Facades\Route;
 
+/*
+| Public website
+*/
 Route::get('/', HomeController::class)->name('home');
+Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/investments-and-development', [PageController::class, 'investments'])->name('investments');
+
+Route::get('/business-activities', [ActivityController::class, 'index'])->name('activities.index');
+Route::get('/business-activities/{slug}', [ActivityController::class, 'show'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('activities.show');
+
+Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+Route::get('/insights', [InsightController::class, 'index'])->name('insights.index');
+Route::get('/careers', [CareersController::class, 'index'])->name('careers.index');
+
+Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+
+Route::get('/legal/{slug}', [LegalController::class, 'show'])
+    ->whereIn('slug', LegalController::slugs())
+    ->name('legal.show');
