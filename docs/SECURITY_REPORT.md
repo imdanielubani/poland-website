@@ -39,7 +39,7 @@ PHPUnit, SQLite in-memory database, run inside the development container:
 | Session cookie | `HttpOnly`, `SameSite=Lax` (`Secure` applies in production over HTTPS) |
 | `GET /.env` | 404 |
 | `GET /admin` unauthenticated | 302 to the sign-in page |
-| Browser console on 9 public pages and 3 admin pages under the enforced CSP | No policy violations; Alpine components and menus work; animations run |
+| Browser console on 8 public pages and 3 admin pages under the enforced CSP | No policy violations; Alpine initialised on every page; mobile menu opens |
 
 Security-relevant test classes:
 
@@ -85,7 +85,7 @@ Security-relevant test classes:
 
 1. Use `deployment/.env.production.example`; confirm `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, `HSTS_ENABLED=true`.
 2. Confirm the document root is the application's `public/` folder (or option B) so that `.env`, `storage/` and `vendor/` are never web-accessible; test `https://<domain>/.env` returns 403/404.
-3. Create the first administrator with a unique 14+ character password and enable two-factor authentication immediately; remove `ADMIN_PASSWORD` from `.env`.
+3. Create the first administrator with `php artisan ravhold:create-admin` (unique 14+ character password, never stored in `.env`) and enable two-factor authentication immediately.
 4. Set `RAVHOLD_NOTIFY_ADDRESS` and SMTP credentials; send a test enquiry.
 5. Enable the cron entries; confirm the nightly backup and retention tasks run.
 6. After go-live, check response headers with `curl -sI https://<domain>/` and a browser console with no CSP violations.
