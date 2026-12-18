@@ -24,8 +24,8 @@
     --color-stone-light: #f7f5f1;  /* secondary background */
     --color-stone-mid: #cbc9c6;    /* borders, rules */
     --color-surface: #ffffff;      /* panels and cards */
-    --color-muted: #5b5a57;        /* secondary text (5.3:1 on stone) */
-    --color-muted-on-dark: #a9a7a2;/* secondary text on ink (7.4:1) */
+    --color-muted: #5b5a57;        /* secondary text (5.4:1 on stone) */
+    --color-muted-on-dark: #a9a7a2;/* secondary text on ink (7.7:1) */
 
     /* States */
     --color-error: #b42318;
