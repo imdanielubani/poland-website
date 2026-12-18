@@ -9,6 +9,7 @@ use App\View\Composers\NavigationComposer;
 use App\Models\User;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Auth\Notifications\ResetPassword;
@@ -37,6 +38,11 @@ class AppServiceProvider extends ServiceProvider
         Blade::directive('cspNonce', fn (): string => '<?php if ($__n = \Illuminate\Support\Facades\Vite::cspNonce()) { echo \'nonce="\'.e($__n).\'"\'; } ?>');
 
         Vite::prefetch(concurrency: 3);
+
+        // Generated links and redirects always use HTTPS in production (HTTP is redirected by the web server).
+        if (config('security.force_https')) {
+            URL::forceScheme('https');
+        }
 
         View::composer(['partials.header', 'partials.footer'], NavigationComposer::class);
     }
