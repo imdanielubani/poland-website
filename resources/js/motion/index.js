@@ -9,6 +9,7 @@ import { initSmoothScroll, bindAnchorLinks } from './smooth-scroll';
 import { initReveals } from './reveals';
 import { initHero } from './hero';
 import { initMedia } from './media';
+import { initInteractions } from './interactions';
 import { initPageTransitions, initProgress, initTimelines, initStack, initPanels, refreshOnResize } from './transitions';
 import { isTouch } from './env';
 
@@ -27,6 +28,7 @@ export async function initMotion() {
     initStack();
     initPanels();
     refreshOnResize();
+    initInteractions();
     window.__motionReady = true;
     document.documentElement.classList.add('motion-ready');
     ScrollTrigger.refresh();

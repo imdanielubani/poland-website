@@ -138,6 +138,7 @@
 
     {{-- ───────────── Values ───────────── --}}
     <section class="panel panel-ink section-y" aria-labelledby="values-title">
+        <div class="ambient" data-ambient aria-hidden="true"></div>
         <div class="container-site">
             <x-ui.section-heading :eyebrow="$c['values']['eyebrow']" :index="$c['values']['index']" :title="$c['values']['title']" id="values-title" align="stack" class="[&_.eyebrow]:text-lime" />
             <div class="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-card)] bg-white/10 sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">

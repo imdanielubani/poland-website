@@ -60,13 +60,15 @@
         overflow: hidden;
         pointer-events: none;
         opacity: 0;
-        transform: translateY(-50%) scale(0.92) rotate(-2deg);
+        translate: 0 -50%;
+        scale: 0.92;
+        rotate: -2deg;
         clip-path: inset(15% 15% 15% 15% round 1rem);
-        transition: opacity var(--duration-base) var(--ease-brand), transform var(--duration-slow) var(--ease-brand), clip-path var(--duration-slow) var(--ease-brand);
+        transition: opacity var(--duration-base) var(--ease-brand), scale var(--duration-slow) var(--ease-brand), rotate var(--duration-slow) var(--ease-brand), clip-path var(--duration-slow) var(--ease-brand);
         display: none;
     }
     @media (hover: hover) and (min-width: 1024px) { .activity-index__preview { display: block; } }
-    .activity-index__preview.is-visible { opacity: 1; transform: translateY(-50%) scale(1) rotate(0deg); clip-path: inset(0 0 0 0 round 1rem); }
+    .activity-index__preview.is-visible { opacity: 1; clip-path: inset(0 0 0 0 round 1rem); }
 
     /* Stacked feature cards (sticky on large screens) */
     .feature-stack { display: grid; gap: 1.25rem; }
@@ -97,4 +99,19 @@
     .timeline--dark .timeline__track { background: rgb(247 245 241 / 0.16); }
     .timeline--dark .timeline__progress { background: var(--color-lime); }
     .timeline--dark .timeline__dot { background: var(--color-ink); border-color: rgb(247 245 241 / 0.5); }
+}
+
+@layer components {
+    .activity-index__preview.is-visible { scale: 1; rotate: 0deg; }
+    .ambient {
+        position: absolute;
+        z-index: -1;
+        width: 60vmax;
+        height: 60vmax;
+        left: -15vmax;
+        top: -25vmax;
+        border-radius: 999px;
+        background: radial-gradient(closest-side, rgb(214 253 112 / 0.09), transparent 70%);
+        pointer-events: none;
+    }
 }

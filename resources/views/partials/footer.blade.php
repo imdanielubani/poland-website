@@ -5,6 +5,7 @@
 @php($c = config('company'))
 <footer class="site-footer panel panel-ink mb-[var(--panel-inset)] mt-[var(--panel-inset)]" aria-labelledby="footer-heading">
     <h2 id="footer-heading" class="sr-only">Site footer</h2>
+        <div class="ambient" data-ambient aria-hidden="true"></div>
 
     <div class="container-site pt-16 md:pt-24">
         {{-- Call to action --}}
