@@ -29,6 +29,7 @@ Route::get('/insights', [InsightController::class, 'index'])->name('insights.ind
 Route::get('/careers', [CareersController::class, 'index'])->name('careers.index');
 
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:enquiries')->name('contact.store');
 
 Route::get('/legal/{slug}', [LegalController::class, 'show'])
     ->whereIn('slug', LegalController::slugs())
