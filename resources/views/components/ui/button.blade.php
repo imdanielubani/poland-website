@@ -11,7 +11,7 @@
         'outline' => ' btn-outline',
         default => '',
     };
-    $label = trim($slot);
+    $label = new \Illuminate\Support\HtmlString(trim((string) $slot));
 @endphp
 @if ($href)
     <a href="{{ $href }}" {{ $attributes->merge(['class' => $classes]) }}>

@@ -16,6 +16,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(ActivityCatalog::class);
+        $this->app->singleton(\App\Content\PageContent::class);
     }
 
     public function boot(): void
