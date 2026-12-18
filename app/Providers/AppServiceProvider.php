@@ -6,7 +6,9 @@ namespace App\Providers;
 
 use App\Content\ActivityCatalog;
 use App\View\Composers\NavigationComposer;
+use App\Models\User;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Auth\Notifications\ResetPassword;
@@ -28,6 +30,9 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureRateLimits();
         $this->configurePasswords();
+
+        // Role-based access: every ability is a permission slug (see RolesAndPermissionsSeeder).
+        Gate::before(fn (User $user, string $ability) => $user->hasPermission($ability) ?: null);
         // Emits nonce="…" for inline scripts when a CSP nonce is active for the request.
         Blade::directive('cspNonce', fn (): string => '<?php if ($__n = \Illuminate\Support\Facades\Vite::cspNonce()) { echo \'nonce="\'.e($__n).\'"\'; } ?>');
 

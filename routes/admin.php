@@ -6,7 +6,9 @@ use App\Http\Controllers\Admin\AccountSecurityController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\PasswordResetController;
 use App\Http\Controllers\Admin\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -26,7 +28,14 @@ Route::middleware('guest')->group(function (): void {
 
 Route::middleware(['auth', 'admin.active'])->group(function (): void {
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
-    Route::get('/', DashboardController::class)->name('dashboard');
+    Route::get('/', DashboardController::class)->middleware('can:dashboard.view')->name('dashboard');
+
+    Route::middleware('can:users.manage')->group(function (): void {
+        Route::resource('users', UserController::class)->except(['show', 'destroy']);
+        Route::delete('users/{user}/two-factor', [UserController::class, 'resetTwoFactor'])->name('users.two-factor.reset');
+    });
+
+    Route::get('audit', [AuditLogController::class, 'index'])->middleware('can:audit.view')->name('audit.index');
 
     Route::prefix('account')->name('account.')->controller(AccountSecurityController::class)->group(function (): void {
         Route::get('security', 'show')->name('security');
