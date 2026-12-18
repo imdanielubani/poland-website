@@ -15,3 +15,10 @@ Alpine.data('cookieConsent', cookieConsent);
 
 window.Alpine = Alpine;
 Alpine.start();
+
+// Motion is loaded on demand and skipped entirely for reduced-motion users.
+if (document.documentElement.classList.contains('motion-ok')) {
+    import('./motion/index.js')
+        .then(({ initMotion }) => initMotion())
+        .catch(() => document.documentElement.classList.remove('motion-ok'));
+}

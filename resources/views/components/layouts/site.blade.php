@@ -3,7 +3,13 @@
 <html lang="en" class="no-js">
 <head>
     @include('partials.head', ['seo' => $seo])
-    <script @cspNonce>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script @cspNonce>(function (d) {
+        d.classList.replace('no-js', 'js');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('motion-ok');
+            setTimeout(function () { if (!window.__motionReady) d.classList.remove('motion-ok'); }, 3500);
+        }
+    })(document.documentElement);</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>

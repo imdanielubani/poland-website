@@ -55,3 +55,11 @@ html.lenis, html.lenis body { height: auto; }
         scroll-behavior: auto !important;
     }
 }
+
+/* Motion pre-states: hidden only while the motion layer is expected to run (see layout head script). */
+.motion-ok [data-reveal]:not([data-reveal='scrub-words']):not([data-reveal='wordmark']):not([data-reveal='mask']),
+.motion-ok [data-hero-title],
+.motion-ok [data-hero-item] {
+    visibility: hidden;
+}
+.split-line { padding-bottom: 0.06em; margin-bottom: -0.06em; }
