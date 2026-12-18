@@ -6,10 +6,12 @@ import Alpine from 'alpinejs';
 import collapse from '@alpinejs/collapse';
 import focus from '@alpinejs/focus';
 import siteHeader from './components/header';
+import cookieConsent from './components/consent';
 
 Alpine.plugin(collapse);
 Alpine.plugin(focus);
 Alpine.data('siteHeader', siteHeader);
+Alpine.data('cookieConsent', cookieConsent);
 
 window.Alpine = Alpine;
 Alpine.start();

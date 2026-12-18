@@ -17,6 +17,7 @@
     </main>
 
     @include('partials.footer')
+    @include('partials.consent')
     @stack('body')
 </body>
 </html>

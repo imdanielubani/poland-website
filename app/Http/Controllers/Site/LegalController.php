@@ -7,7 +7,13 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Support\Seo;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
+/**
+ * Legal documents, authored in Markdown (database/content/legal) and rendered
+ * with raw HTML disabled so that content cannot inject markup or scripts.
+ */
 final class LegalController extends Controller
 {
     /** @var array<string, array{0: string, 1: string}> slug => [title, description] */
@@ -23,10 +29,23 @@ final class LegalController extends Controller
     {
         [$title, $description] = self::PAGES[$slug] ?? abort(404);
 
-        return view('pages.legal.'.$slug, [
+        return view('pages.legal.show', [
             'title' => $title,
+            'current' => $slug,
+            'html' => self::render($slug),
+            'documents' => array_map(fn (array $p): string => $p[0], self::PAGES),
             'seo' => Seo::make($title, $description),
         ]);
+    }
+
+    public static function render(string $slug): string
+    {
+        $path = database_path("content/legal/{$slug}.md");
+
+        return Cache::remember("legal:{$slug}:".filemtime($path), now()->addDay(), fn (): string => Str::markdown(
+            (string) file_get_contents($path),
+            ['html_input' => 'strip', 'allow_unsafe_links' => false],
+        ));
     }
 
     /**
