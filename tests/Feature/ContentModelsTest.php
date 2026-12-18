@@ -7,12 +7,10 @@ namespace Tests\Feature;
 use App\Models\Article;
 use App\Models\Project;
 use App\Models\Setting;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 final class ContentModelsTest extends TestCase
 {
-    use RefreshDatabase;
 
     public function test_unverified_projects_are_never_published(): void
     {

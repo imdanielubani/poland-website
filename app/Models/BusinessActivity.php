@@ -21,6 +21,12 @@ class BusinessActivity extends Model
         return ['pkd_codes' => 'array', 'content' => 'array', 'is_published' => 'boolean', 'sort_order' => 'integer'];
     }
 
+    protected static function booted(): void
+    {
+        static::saved(fn () => \App\Content\ActivityCatalog::flush());
+        static::deleted(fn () => \App\Content\ActivityCatalog::flush());
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true)->orderBy('sort_order');

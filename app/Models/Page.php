@@ -21,6 +21,12 @@ class Page extends Model
         return ['content' => 'array', 'published_at' => 'datetime'];
     }
 
+    protected static function booted(): void
+    {
+        static::saved(fn (Page $page) => \App\Content\PageContent::flush($page->slug));
+        static::deleted(fn (Page $page) => \App\Content\PageContent::flush($page->slug));
+    }
+
     public function editor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by');

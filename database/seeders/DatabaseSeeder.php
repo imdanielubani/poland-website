@@ -1,25 +1,26 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+/**
+ * Seeds legitimate initial content only: verified company content, roles and
+ * empty taxonomies. No demo projects, vacancies or enquiries are created.
+ */
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            RolesAndPermissionsSeeder::class,
+            PageSeeder::class,
+            BusinessActivitySeeder::class,
+            TaxonomySeeder::class,
+            SettingsSeeder::class,
+            AdminUserSeeder::class,
         ]);
     }
 }

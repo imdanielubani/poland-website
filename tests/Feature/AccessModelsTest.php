@@ -9,17 +9,15 @@ use App\Models\Enquiry;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 final class AccessModelsTest extends TestCase
 {
-    use RefreshDatabase;
 
     public function test_permissions_follow_the_role_and_active_flag(): void
     {
-        $role = Role::create(['slug' => 'editor', 'name' => 'Editor']);
-        $role->permissions()->attach(Permission::create(['slug' => 'articles.manage', 'name' => 'Manage articles']));
+        $role = Role::create(['slug' => 'test-editor', 'name' => 'Editor']);
+        $role->permissions()->attach(Permission::where('slug', 'articles.manage')->first());
         $user = User::factory()->create();
         $user->role()->associate($role)->save();
 
@@ -33,7 +31,7 @@ final class AccessModelsTest extends TestCase
     public function test_super_admin_has_every_permission(): void
     {
         $user = User::factory()->create();
-        $user->role()->associate(Role::create(['slug' => Role::SUPER_ADMIN, 'name' => 'Super administrator']))->save();
+        $user->role()->associate(Role::where('slug', Role::SUPER_ADMIN)->first())->save();
 
         $this->assertTrue($user->fresh()->hasPermission('anything.at.all'));
     }

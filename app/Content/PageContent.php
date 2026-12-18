@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Content;
 
+use App\Models\Page;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
 
 /**
- * Structured copy for fixed-layout corporate pages (home, about, investments…).
- * Each page's content is a nested array keyed by section.
+ * Structured copy for fixed-layout corporate pages (home, about, investments),
+ * stored as JSON on the pages table and editable in the CMS.
  */
 final class PageContent
 {
@@ -20,15 +22,27 @@ final class PageContent
      */
     public function get(string $slug): array
     {
-        if (! preg_match('/^[a-z0-9-]+$/', $slug)) {
-            throw new \InvalidArgumentException("Invalid page slug [{$slug}].");
-        }
+        return $this->cache[$slug] ??= Cache::rememberForever(self::key($slug), function () use ($slug): array {
+            $page = Page::query()->published()->where('slug', $slug)->first();
+            abort_if($page === null, 404);
 
-        return $this->cache[$slug] ??= require database_path("content/pages/{$slug}.php");
+            return $page->content ?? [];
+        });
     }
 
     public function value(string $slug, string $key, mixed $default = null): mixed
     {
         return Arr::get($this->get($slug), $key, $default);
+    }
+
+    public static function key(string $slug): string
+    {
+        return "content.page.{$slug}";
+    }
+
+    public static function flush(string $slug): void
+    {
+        Cache::forget(self::key($slug));
+        app()->forgetInstance(self::class);
     }
 }
