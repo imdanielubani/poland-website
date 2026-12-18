@@ -8,7 +8,7 @@
         "brand:logos": "node tools/branding/logos.mjs && node tools/branding/export.mjs",
         "brand:guidelines": "node tools/branding/guidelines.mjs",
         "brand:letterhead": "node tools/branding/letterhead.mjs",
-        "brand:stamp": "node tools/branding/stamp.mjs",
+        "brand:stamp": "node tools/branding/stamp.mjs && node tools/branding/stamp-document.mjs",
         "brand:stationery": "node tools/branding/stationery-guide.mjs",
         "images": "node tools/images/build.mjs"
     },

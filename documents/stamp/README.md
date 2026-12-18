@@ -23,9 +23,10 @@ No address or contact details appear on any design.
 | `pdf/` | Vector PDF at true size, for stamp makers |
 | `png/` | Transparent PNG at 1200 px and high resolution (4800 px) |
 | `ravhold-stamp-specimen-proposed.*` | Presentation sheet for approval (PDF, PNG, HTML) |
+| `ravhold-stamps-editable.docx` | Word document with each design on its own page at true size; text editable, stamp pictures movable and resizable |
 
 Production notes: supply the `-production-proposed` PDF or SVG at 100% scale; all type is outlined;
 minimum line weight 0.25 mm; ask for a proof and check every identifier against the National Court
 Register before ordering.
 
-Regenerate all files with `npm run brand:stamp` (source: `tools/branding/stamp.mjs`).
+Regenerate all files with `npm run brand:stamp` (sources: `tools/branding/stamp.mjs`, `tools/branding/stamp-document.mjs`).
