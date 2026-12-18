@@ -27,7 +27,7 @@
                     @if ($visible->isNotEmpty())
                         <p class="admin-nav__group">{{ $group }}</p>
                         @foreach ($visible as [$label, $routeName])
-                            @php $active = request()->routeIs(Str::beforeLast($routeName, '.').'.*') || request()->routeIs($routeName); @endphp
+                            @php $section = Str::beforeLast($routeName, '.'); $active = request()->routeIs($routeName) || ($section !== 'admin' && request()->routeIs($section.'.*')); @endphp
                             <a href="{{ route($routeName) }}" @if ($active) aria-current="page" @endif>{{ $label }}</a>
                         @endforeach
                     @endif

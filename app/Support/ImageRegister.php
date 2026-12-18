@@ -57,4 +57,16 @@ final class ImageRegister
     {
         return self::all()[$slug] ?? null;
     }
+
+    /**
+     * Slugs of all built images, for selection in the administration area.
+     *
+     * @return list<string>
+     */
+    public static function slugs(): array
+    {
+        self::manifest('');
+
+        return array_keys(self::$manifest ?? []);
+    }
 }

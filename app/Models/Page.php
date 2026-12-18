@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
 use App\Models\Concerns\HasSeo;
 use App\Models\Concerns\Publishable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Page extends Model
 {
-    use HasFactory, HasSeo, Publishable;
+    use Auditable, HasFactory, HasSeo, Publishable;
 
     protected $fillable = ['slug', 'title', 'template', 'content', 'body', 'hero_image', 'status', 'published_at'];
 

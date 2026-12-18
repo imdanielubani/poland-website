@@ -6,7 +6,12 @@ use App\Http\Controllers\Admin\AccountSecurityController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\PasswordResetController;
 use App\Http\Controllers\Admin\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\Admin\ActivityController;
+use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +34,15 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware(['auth', 'admin.active'])->group(function (): void {
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
     Route::get('/', DashboardController::class)->middleware('can:dashboard.view')->name('dashboard');
+
+    Route::resource('pages', PageController::class)->only(['index', 'edit', 'update'])->middleware('can:pages.manage');
+    Route::resource('activities', ActivityController::class)->only(['index', 'edit', 'update'])->middleware('can:activities.manage');
+    Route::resource('projects', ProjectController::class)->except('show')->middleware('can:projects.manage');
+    Route::middleware('can:articles.manage')->group(function (): void {
+        Route::post('articles/preview', [ArticleController::class, 'preview'])->name('articles.preview');
+        Route::resource('articles', ArticleController::class)->except('show');
+        Route::resource('categories', CategoryController::class)->except(['show', 'create'])->parameters(['categories' => 'category']);
+    });
 
     Route::middleware('can:users.manage')->group(function (): void {
         Route::resource('users', UserController::class)->except(['show', 'destroy']);

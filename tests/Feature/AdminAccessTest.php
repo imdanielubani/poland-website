@@ -89,4 +89,12 @@ final class AdminAccessTest extends TestCase
         $this->get('/admin/audit?action=articles')->assertOk()->assertSee('articles.updated')->assertDontSee('<td class="font-mono text-sm">auth.login</td>', false);
         $this->get('/admin/audit?action=bad%27value')->assertSessionHasErrors('action');
     }
+
+    public function test_sidebar_marks_only_the_current_section(): void
+    {
+        $html = $this->actingAs($this->admin())->get('/admin/articles')->getContent();
+
+        $this->assertSame(1, substr_count($html, 'aria-current="page"'));
+        $this->assertMatchesRegularExpression('#/admin/articles"\s+aria-current="page"#', $html);
+    }
 }

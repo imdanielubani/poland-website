@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
 use App\Models\Concerns\HasSeo;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class BusinessActivity extends Model
 {
-    use HasFactory, HasSeo;
+    use Auditable, HasFactory, HasSeo;
 
     protected $fillable = ['slug', 'name', 'short', 'pkd_codes', 'status', 'image', 'content', 'sort_order', 'is_published'];
 
