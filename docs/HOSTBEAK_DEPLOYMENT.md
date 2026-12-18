@@ -125,5 +125,5 @@ deployment endpoints.
 | Clear caches after editing `.env` | `php artisan optimize:clear && php artisan optimize` |
 | Logs | `~/ravhold/shared/storage/logs/laravel-YYYY-MM-DD.log` (30 days kept) |
 | Failed notification e-mails | `php artisan queue:failed`, `php artisan queue:retry all` |
-| Data retention | Automatic daily (`ravhold:prune-personal-data`); periods editable in *Settings* |
+| Data retention | Automatic daily (`ravhold:prune-personal-data`); periods (24 / 6 / 24 months) are stored in the `settings` table — there is no admin screen for them yet |
 | Dependency updates | Locally: `composer update`, `npm update`, run tests, `composer audit`, `npm audit`, rebuild and deploy |

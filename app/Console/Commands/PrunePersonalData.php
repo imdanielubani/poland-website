@@ -15,7 +15,7 @@ use Illuminate\Support\Carbon;
 
 /**
  * Deletes personal data that has passed its retention period (GDPR storage limitation).
- * Periods come from Settings (editable in the admin) with safe defaults. Scheduled daily.
+ * Periods come from the settings table (seeded by SettingsSeeder) with safe defaults. Scheduled daily.
  */
 final class PrunePersonalData extends Command
 {
