@@ -5,15 +5,16 @@
  *   documents/letterhead/ravhold-letterhead.pdf   (print-ready blank)
  *   documents/letterhead/ravhold-letterhead.svg   (vector master, text outlined)
  *   documents/letterhead/ravhold-letterhead.png   (300 dpi preview)
+ *   documents/letterhead/ravhold-letterhead-with-<design>-stamp.{docx,pdf} (letterhead with a movable stamp)
  * Header (logo, legal form, e-mail) and footer (legal name and registry identifiers) only.
  * Deliberately contains no address or telephone number.
  * Usage: node tools/branding/letterhead.mjs
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import {
-    AlignmentType, BorderStyle, Document, Footer, Header, ImageRun, Packer, PageNumber, Paragraph,
+    AlignmentType, BorderStyle, HorizontalPositionRelativeFrom, TextWrappingType, VerticalPositionRelativeFrom, Document, Footer, Header, ImageRun, Packer, PageNumber, Paragraph,
     TabStopType, TextRun, convertMillimetersToTwip,
 } from 'docx';
 import { ROOT, COLORS, family, measure, textPath } from './lib.mjs';
@@ -98,7 +99,37 @@ function buildHtml() {
 }
 
 /* ---------- DOCX (editable Word document with header and footer) ---------- */
-async function buildDocx() {
+/* Stamps placed bottom-right of the page at true size (mm). Positions are from the page's top-left corner. */
+const STAMPS = {
+    circular: { size: [40, 40], at: [150, 222] },
+    rectangular: { size: [60, 24], at: [130, 238] },
+    minimal: { size: [22, 22], at: [168, 240] },
+};
+const MM_TO_EMU = 36000;
+const PX_PER_MM = 96 / 25.4;
+
+/** Floating, movable stamp picture anchored to the page. */
+async function stampRun(design) {
+    const { size: [w, h], at: [x, y] } = STAMPS[design];
+    const file = path.join(ROOT, 'documents/stamp/png', `ravhold-stamp-${design}-digital-proposed-highres-4800px.png`);
+    const data = await sharp(readFileSync(file)).resize({ width: 1600 }).png().toBuffer();
+
+    return new ImageRun({
+        type: 'png',
+        data,
+        transformation: { width: Math.round(w * PX_PER_MM), height: Math.round(h * PX_PER_MM) },
+        floating: {
+            horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: x * MM_TO_EMU },
+            verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: y * MM_TO_EMU },
+            wrap: { type: TextWrappingType.NONE },
+            allowOverlap: true,
+            lockAnchor: false,
+        },
+        altText: { title: 'RAVHOLD stamp', description: `RAVHOLD ${design} stamp (proposed design)`, name: `stamp-${design}` },
+    });
+}
+
+async function buildDocx({ design = null } = {}) {
     const png = await sharp(Buffer.from(logoSvg)).resize({ height: 240 }).png().toBuffer();
     const { width, height } = await sharp(png).metadata();
     const logoHeightPx = 34; // ≈ 9 mm at 96 dpi
@@ -109,7 +140,9 @@ async function buildDocx() {
     const doc = new Document({
         creator: 'RAVHOLD Sp. z o.o.',
         title: 'RAVHOLD letterhead',
-        description: 'Corporate letterhead template (A4)',
+        description: design
+            ? 'Corporate letterhead (A4) with the proposed stamp design. The stamp is a proposal, not an officially registered or legally issued seal.'
+            : 'Corporate letterhead template (A4)',
         styles: { default: { document: { run: { font, size: 21 } } } },
         sections: [{
             properties: {
@@ -139,10 +172,23 @@ async function buildDocx() {
                     ],
                 }),
             },
-            children: [new Paragraph({ children: [new TextRun({ text: '', font, size: 21 })] })],
+            children: [new Paragraph({ children: [design ? await stampRun(design) : new TextRun({ text: '', font, size: 21 })] })],
         }],
     });
-    writeFileSync(path.join(OUT, 'ravhold-letterhead.docx'), await Packer.toBuffer(doc));
+    const name = design ? `ravhold-letterhead-with-${design}-stamp.docx` : 'ravhold-letterhead.docx';
+    writeFileSync(path.join(OUT, name), await Packer.toBuffer(doc));
+}
+
+/** Print-ready PDF of the letterhead with the stamp at the same position as in the Word file. */
+async function stampedPdf(design) {
+    const { size: [w, h], at: [x, y] } = STAMPS[design];
+    const svg = readFileSync(path.join(ROOT, 'documents/stamp/svg', `ravhold-stamp-${design}-digital-proposed.svg`), 'utf8')
+        .replace(/<svg /, `<svg style="position:absolute;left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm" `);
+    const html = buildHtml().replace('</footer>', `</footer>${svg}`).replace('class="page lh"', 'class="page lh" data-stamped');
+    const file = path.join(OUT, `.tmp-${design}.html`);
+    writeFileSync(file, html);
+    await htmlToPdf(file, path.join(OUT, `ravhold-letterhead-with-${design}-stamp.pdf`));
+    unlinkSync(file);
 }
 
 /* ---------- Run ---------- */
@@ -152,4 +198,8 @@ writeFileSync(htmlFile, buildHtml());
 await htmlToPdf(htmlFile, path.join(OUT, 'ravhold-letterhead.pdf'));
 await htmlToPng(htmlFile, path.join(OUT, 'ravhold-letterhead.png'), { width: 794, height: 1123, scale: 3.125 });
 await buildDocx();
+for (const design of Object.keys(STAMPS)) {
+    await buildDocx({ design });
+    await stampedPdf(design);
+}
 console.log('Letterhead written to documents/letterhead (docx, html, pdf, svg, png)');
