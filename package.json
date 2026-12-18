@@ -9,6 +9,7 @@
         "brand:guidelines": "node tools/branding/guidelines.mjs",
         "brand:letterhead": "node tools/branding/letterhead.mjs",
         "brand:stamp": "node tools/branding/stamp.mjs",
+        "brand:stationery": "node tools/branding/stationery-guide.mjs",
         "images": "node tools/images/build.mjs"
     },
     "devDependencies": {
