@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             PageSeeder::class,
             BusinessActivitySeeder::class,
             TaxonomySeeder::class,
+            ArticleSeeder::class,
             SettingsSeeder::class,
             AdminUserSeeder::class,
         ]);

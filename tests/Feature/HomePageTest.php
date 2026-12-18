@@ -27,6 +27,13 @@ final class HomePageTest extends TestCase
 
     public function test_insights_section_is_hidden_when_no_articles_are_published(): void
     {
+        \App\Models\Article::query()->update(['status' => 'draft']);
+
         $this->get('/')->assertDontSee('Perspectives and company news.');
+    }
+
+    public function test_insights_section_lists_latest_published_articles(): void
+    {
+        $this->get('/')->assertSee('Perspectives and company news.');
     }
 }

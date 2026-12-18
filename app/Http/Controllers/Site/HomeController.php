@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Site;
 use App\Content\ActivityCatalog;
 use App\Content\PageContent;
 use App\Http\Controllers\Controller;
+use App\Models\Article;
 use App\Support\Seo;
 use Illuminate\Contracts\View\View;
 
@@ -19,7 +20,7 @@ final class HomeController extends Controller
         return view('pages.home', [
             'c' => $c,
             'activities' => $activities->all(),
-            'articles' => collect(),
+            'articles' => Article::query()->published()->with('category')->latest('published_at')->limit(3)->get(),
             'seo' => Seo::make($c['seo']['title'], $c['seo']['description'], 'images/hero-architecture-1920.jpg'),
         ]);
     }

@@ -26,7 +26,7 @@ final class ContentModelsTest extends TestCase
         Article::create(['slug' => 'later', 'title' => 'Later', 'excerpt' => 'e', 'body' => 'x', 'status' => 'published', 'published_at' => now()->addDay()]);
         Article::create(['slug' => 'draft', 'title' => 'Draft', 'excerpt' => 'e', 'body' => 'x', 'status' => 'draft', 'published_at' => now()->subDay()]);
 
-        $this->assertSame(['live'], Article::published()->pluck('slug')->all());
+        $this->assertSame(['live'], Article::published()->whereIn('slug', ['live', 'later', 'draft'])->pluck('slug')->all());
     }
 
     public function test_reading_time_is_derived_from_body_length(): void

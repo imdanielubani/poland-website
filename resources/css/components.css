@@ -102,6 +102,9 @@
     .btn-outline { --btn-bg: transparent; --btn-fg: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
     .btn:hover { --btn-bg: var(--color-moss); --btn-fg: var(--color-lime); }
     .btn-lime:hover { --btn-bg: var(--color-surface); --btn-fg: var(--color-ink); }
+    .btn-sm { padding: 0.7rem 1.15rem; min-height: 0; gap: 0.5rem; }
+    .btn-outline:hover { box-shadow: none; }
+    .btn[aria-disabled="true"] { pointer-events: none; }
 
     /* Animated underline link */
     .link-u {

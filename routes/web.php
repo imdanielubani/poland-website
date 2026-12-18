@@ -25,7 +25,10 @@ Route::get('/business-activities/{slug}', [ActivityController::class, 'show'])
     ->name('activities.show');
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+Route::get('/projects/{slug}', [ProjectController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('projects.show');
 Route::get('/insights', [InsightController::class, 'index'])->name('insights.index');
+Route::get('/insights/category/{category:slug}', [InsightController::class, 'index'])->name('insights.category');
+Route::get('/insights/{slug}', [InsightController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('insights.show');
 Route::get('/careers', [CareersController::class, 'index'])->name('careers.index');
 
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
