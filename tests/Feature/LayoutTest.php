@@ -17,4 +17,15 @@ final class LayoutTest extends TestCase
             ->assertSee('og:title', false)
             ->assertSee('Skip to main content');
     }
+
+    public function test_header_exposes_primary_navigation_and_all_business_areas(): void
+    {
+        $response = $this->get('/about');
+
+        $response->assertSee('aria-label="Primary"', false)
+            ->assertSee('aria-current="page"', false)
+            ->assertSee(route('activities.show', 'energy-and-commodities'))
+            ->assertSee(route('activities.show', 'public-relations-and-communications'))
+            ->assertSee('aria-controls="mobile-menu"', false);
+    }
 }
