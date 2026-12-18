@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "brand:logos": "node tools/branding/logos.mjs && node tools/branding/export.mjs"
     },
     "devDependencies": {
         "@alpinejs/collapse": "^3.17.6",
