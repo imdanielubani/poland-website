@@ -29,15 +29,16 @@ export async function htmlToPdf(htmlFile, pdfFile, { landscape = false } = {}) {
     }
 }
 
-export async function htmlToPng(htmlFile, pngFile, { width = 794, height = 1123, scale = 2 } = {}) {
+export async function htmlToPng(htmlFile, pngFile, { width = 794, height = 1123, scale = 2, media = 'print', omitBackground = false } = {}) {
     const executablePath = CANDIDATES.find((p) => existsSync(p));
     const browser = await puppeteer.launch({ executablePath, headless: true, args: ['--no-sandbox'] });
     try {
         const page = await browser.newPage();
         await page.setViewport({ width, height, deviceScaleFactor: scale });
+        await page.emulateMediaType(media);
         await page.goto(pathToFileURL(htmlFile).href, { waitUntil: 'networkidle0' });
         await page.evaluateHandle('document.fonts.ready');
-        await page.screenshot({ path: pngFile, fullPage: false });
+        await page.screenshot({ path: pngFile, fullPage: false, omitBackground });
     } finally {
         await browser.close();
     }

@@ -7,6 +7,7 @@
         "dev": "vite",
         "brand:logos": "node tools/branding/logos.mjs && node tools/branding/export.mjs",
         "brand:guidelines": "node tools/branding/guidelines.mjs",
+        "brand:letterhead": "node tools/branding/letterhead.mjs",
         "images": "node tools/images/build.mjs"
     },
     "devDependencies": {
