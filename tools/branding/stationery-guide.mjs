@@ -37,15 +37,14 @@ const CONTENT = [
     ['h3', 'Layout'],
     ['ul', [
         'A4 portrait. Margins: left and right 20 mm; text area starts 40 mm from the top; footer 9 mm from the bottom.',
-        'Header: RAVHOLD logo (horizontal, ink) with the legal-form descriptor. Never redraw, recolour or stretch the logo.',
+        'Header: RAVHOLD logo (horizontal, ink), the legal-form descriptor and the company e-mail address info@ravholdspolka.com. Never redraw, recolour or stretch the logo.',
         'Footer: full company name and registry identifiers (KRS, NIP, REGON) and share capital, with page numbering in Word.',
-        'Fields: Reference, Date, Recipient, Subject, body, signature, name and position.',
+        'The page between header and footer is left blank for the letter.',
     ]],
     ['h3', 'Writing a letter'],
     ['ol', [
         'Open ravhold-letterhead.docx and save a copy under a new name; do not overwrite the template.',
-        'Replace every text in square brackets. Keep the Normal style for body text (Arial 10.5 pt).',
-        'Reference format: RH/<sequence>/<year>, for example RH/014/2026. Date format: DD.MM.YYYY.',
+        'Type the letter in the blank area. Keep the Normal style for body text (Arial 10.5 pt).',
         'Sign by hand, or apply an authorised electronic signature. Export to PDF for sending.',
     ]],
     ['h3', 'Printing'],
@@ -54,7 +53,7 @@ const CONTENT = [
         'For pre-printed stock, use the PDF or SVG master; colours: ink #131313, accent lime #D6FD70, grey #5B5A57.',
     ]],
     ['h3', 'Contact details'],
-    ['p', 'The letterhead intentionally contains no address, telephone number or email address. If contact details are needed in a specific letter, add them in the body text of that letter only.'],
+    ['p', 'The letterhead shows the company e-mail address info@ravholdspolka.com only. It intentionally contains no postal address or telephone number.'],
     ['note', 'Legal review: Polish law (art. 206 of the Commercial Companies Code) lists information a limited liability company must include in its business letters and order forms, including the company’s seat and address and the registry court. The current letterhead follows the instruction to omit location details. Before formal use, the management board should confirm with its legal adviser whether the seat, address and registry court must be added to the footer.'],
 
     ['h2', '3. Corporate stamp — proposed designs'],
