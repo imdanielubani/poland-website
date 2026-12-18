@@ -16,4 +16,5 @@
             @endforeach
         </ol>
     </nav>
+    <script type="application/ld+json" @cspNonce>{!! \App\Support\StructuredData::encode(\App\Support\StructuredData::breadcrumbs($items, url()->current())) !!}</script>
 @endif

@@ -10,12 +10,15 @@ use App\Http\Controllers\Site\InsightController;
 use App\Http\Controllers\Site\LegalController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ProjectController;
+use App\Http\Controllers\Site\SeoController;
 use Illuminate\Support\Facades\Route;
 
 /*
 | Public website
 */
 Route::get('/', HomeController::class)->name('home');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/investments-and-development', [PageController::class, 'investments'])->name('investments');
 

@@ -29,6 +29,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
-@foreach ($seo->jsonLd as $graph)
-    <script type="application/ld+json" @cspNonce>{!! json_encode($graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+@if (! $seo->noindex)
+    <link rel="sitemap" type="application/xml" href="{{ route('sitemap') }}">
+@endif
+@foreach ([\App\Support\StructuredData::organization(), \App\Support\StructuredData::website(), ...$seo->jsonLd] as $graph)
+    <script type="application/ld+json" @cspNonce>{!! \App\Support\StructuredData::encode($graph) !!}</script>
 @endforeach
