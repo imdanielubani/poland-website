@@ -9,6 +9,7 @@ import { initSmoothScroll, bindAnchorLinks } from './smooth-scroll';
 import { initReveals } from './reveals';
 import { initHero } from './hero';
 import { initMedia } from './media';
+import { initPageTransitions, initProgress, initTimelines, initStack, initPanels, refreshOnResize } from './transitions';
 import { isTouch } from './env';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -20,6 +21,12 @@ export async function initMotion() {
     initHero();
     initReveals();
     initMedia();
+    initPageTransitions();
+    initProgress();
+    initTimelines();
+    initStack();
+    initPanels();
+    refreshOnResize();
     window.__motionReady = true;
     document.documentElement.classList.add('motion-ready');
     ScrollTrigger.refresh();
