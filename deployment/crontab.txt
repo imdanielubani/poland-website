@@ -1,0 +1,8 @@
+# Hostbeak control panel → Cron Jobs. Replace <user> and the PHP path with the
+# values shown in the control panel (e.g. /usr/local/bin/php or /opt/cpanel/ea-php83/root/usr/bin/php).
+
+# Laravel scheduler: data-retention pruning, password-reset cleanup and queued mail.
+* * * * * cd /home/<user>/ravhold && /usr/local/bin/php artisan schedule:run >> /dev/null 2>&1
+
+# Nightly backup of database and private uploads.
+30 2 * * * /home/<user>/ravhold/deployment/backup.sh >> /home/<user>/backups/backup.log 2>&1
