@@ -6,7 +6,7 @@
                 @foreach ($pages as $p)
                     <tr>
                         <td>{{ $p->title }}</td>
-                        <td class="font-mono text-sm">{{ $p->slug === 'home' ? '/' : '/'.($p->slug === 'investments' ? 'investments-and-development' : $p->slug) }}</td>
+                        <td class="font-mono text-sm">{{ ['home' => '/', 'investments' => '/investments-and-development'][$p->slug] ?? '/'.$p->slug }}</td>
                         <td><x-admin.status :value="$p->status" /></td>
                         <td>{{ $p->updated_at->diffForHumans() }}@if ($p->editor) · {{ $p->editor->name }}@endif</td>
                         <td class="text-right"><a class="link-u-static" href="{{ route('admin.pages.edit', $p) }}">Edit</a></td>

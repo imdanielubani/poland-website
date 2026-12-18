@@ -30,6 +30,8 @@ Route::get('/insights', [InsightController::class, 'index'])->name('insights.ind
 Route::get('/insights/category/{category:slug}', [InsightController::class, 'index'])->name('insights.category');
 Route::get('/insights/{slug}', [InsightController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('insights.show');
 Route::get('/careers', [CareersController::class, 'index'])->name('careers.index');
+Route::post('/careers/apply', [CareersController::class, 'apply'])->middleware('throttle:applications')->name('careers.apply');
+Route::get('/careers/{slug}', [CareersController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('careers.show');
 
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:enquiries')->name('contact.store');

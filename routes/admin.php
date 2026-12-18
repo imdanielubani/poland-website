@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\PasswordResetController;
 use App\Http\Controllers\Admin\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\Admin\ActivityController;
+use App\Http\Controllers\Admin\ApplicationController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\VacancyController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -55,6 +57,15 @@ Route::middleware(['auth', 'admin.active'])->group(function (): void {
         Route::put('{enquiry}', 'update')->middleware('can:enquiries.manage')->name('update');
         Route::post('{enquiry}/notes', 'addNote')->middleware('can:enquiries.manage')->name('notes.store');
         Route::delete('{enquiry}', 'destroy')->middleware('can:enquiries.manage')->name('destroy');
+    });
+
+    Route::resource('vacancies', VacancyController::class)->except('show')->middleware('can:careers.manage');
+    Route::prefix('applications')->name('applications.')->controller(ApplicationController::class)->group(function (): void {
+        Route::get('/', 'index')->middleware('can:applications.view')->name('index');
+        Route::get('{application}', 'show')->middleware('can:applications.view')->name('show');
+        Route::get('{application}/cv', 'cv')->middleware(['can:applications.view', 'throttle:admin-sensitive'])->name('cv');
+        Route::put('{application}', 'update')->middleware('can:applications.manage')->name('update');
+        Route::delete('{application}', 'destroy')->middleware('can:applications.manage')->name('destroy');
     });
 
     Route::middleware('can:users.manage')->group(function (): void {

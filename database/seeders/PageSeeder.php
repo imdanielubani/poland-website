@@ -13,7 +13,7 @@ use Illuminate\Database\Seeder;
  */
 class PageSeeder extends Seeder
 {
-    private const PAGES = ['home' => 'Home', 'about' => 'About RAVHOLD', 'investments' => 'Investments & Business Development'];
+    private const PAGES = ['home' => 'Home', 'about' => 'About RAVHOLD', 'investments' => 'Investments & Business Development', 'careers' => 'Careers'];
 
     public function run(): void
     {

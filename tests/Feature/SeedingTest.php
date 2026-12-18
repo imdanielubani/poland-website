@@ -17,7 +17,7 @@ final class SeedingTest extends TestCase
     public function test_seeders_create_baseline_content_without_demo_data(): void
     {
         $this->assertSame(9, BusinessActivity::count());
-        $this->assertSame(['about', 'home', 'investments'], Page::orderBy('slug')->pluck('slug')->all());
+        $this->assertSame(['about', 'careers', 'home', 'investments'], Page::orderBy('slug')->pluck('slug')->all());
         $this->assertSame(5, Role::count());
         $this->assertSame(0, Project::count(), 'Projects must never be seeded');
         $this->assertSame(0, User::count(), 'No administrator is created without explicit credentials');
