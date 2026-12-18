@@ -113,5 +113,18 @@ async function exportIcons() {
     console.log('Exported favicon.ico, favicon.svg, touch and manifest icons');
 }
 
+/** Default Open Graph / social sharing image (1200 × 630). */
+async function exportSocial() {
+    const dir = path.join(ROOT, 'public/branding/social');
+    mkdirSync(dir, { recursive: true });
+    const logo = await sharp(path.join(LOGO, 'svg', 'ravhold-logo-horizontal-light.svg'), { density: 300 }).resize({ width: 560 }).png().toBuffer();
+    await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#131313' } })
+        .composite([{ input: logo, gravity: 'center' }])
+        .jpeg({ quality: 88, mozjpeg: true })
+        .toFile(path.join(dir, 'ravhold-og-default.jpg'));
+    console.log('Exported default social sharing image');
+}
+
 await exportLogos();
 await exportIcons();
+await exportSocial();
